@@ -12,12 +12,30 @@
     "experimentalDecorators": true,
     "importHelpers": true,
     "target": "ES2022",
-    "module": "preserve"
+    "module": "preserve",
+    "baseUrl": ".",
+    "ignoreDeprecations": "6.0",
+    "paths": {
+      "@app/*": ["projects/storefront/src/app/*"],
+      "@core/*": ["projects/storefront/src/app/core/*"],
+      "@layout/*": ["projects/storefront/src/app/layout/*"],
+      "@ui/*": ["projects/storefront/src/app/ui/*"],
+      "@feature/*": ["projects/storefront/src/app/feature/*"],
+      "@pattern/*": ["projects/storefront/src/app/pattern/*"]
+    }
   },
   "angularCompilerOptions": {
     "enableI18nLegacyMessageIdFormat": false,
     "strictInjectionParameters": true,
     "strictInputAccessModifiers": true
   },
-  "files": []
+  "files": [],
+  "references": [
+    {
+      "path": "./projects/storefront/tsconfig.app.json"
+    },
+    {
+      "path": "./projects/storefront/tsconfig.spec.json"
+    }
+  ]
 }
