@@ -10,8 +10,8 @@
     "format": "prettier --write \"projects/**/*.{ts,html,scss,json}\"",
     "format:check": "prettier --check \"projects/**/*.{ts,html,scss,json}\"",
     "lint": "ng lint storefront",
-    "test": "vitest run",
-    "test:watch": "vitest",
+    "test": "ng test storefront --watch=false",
+    "test:watch": "ng test storefront",
     "analyze:deps": "echo 'Note: madge incompatible with TS 6.x (Angular 22). Use eslint-plugin-boundaries for boundary enforcement.'",
     "ci": "npm run format:check && npm run lint && npm run test && npm run build"
   },

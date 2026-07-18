@@ -5,5 +5,6 @@ export default defineConfig({
     globals: true,
     environment: 'jsdom',
     include: ['projects/**/*.spec.ts'],
+    setupFiles: ['projects/storefront/src/test-setup.ts'],
   },
 });

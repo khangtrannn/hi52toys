@@ -1,9 +1,8 @@
 import { Routes } from '@angular/router';
 
-export default <Routes>[
+export default [
   {
     path: '',
-    loadComponent: () =>
-      import('./collection-page/collection-page').then((m) => m.CollectionPage),
+    loadComponent: () => import('./collection-page/collection-page').then((m) => m.CollectionPage),
   },
-];
+] as Routes;

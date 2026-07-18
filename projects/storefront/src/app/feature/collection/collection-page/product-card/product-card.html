@@ -1,0 +1,122 @@
+<article class="product-card">
+  <div class="product-card__figure">
+    <a class="product-card__media" [href]="product().href" [attr.aria-label]="product().name">
+      @if (product().badge; as badge) {
+        <span
+          class="product-card__badge"
+          [class.product-card__badge--trending]="badge.tone === 'trending'"
+        >
+          {{ badge.label }}
+        </span>
+      }
+
+      <img
+        class="product-card__image"
+        [src]="product().image.src"
+        [alt]="product().image.alt"
+        [width]="product().image.width"
+        [height]="product().image.height"
+        decoding="async"
+      />
+    </a>
+
+    <div class="product-card__quick-actions">
+      <button
+        type="button"
+        class="product-card__wishlist-button"
+        [class.product-card__wishlist-button--active]="wishlisted()"
+        [attr.aria-pressed]="wishlisted()"
+        [attr.aria-label]="
+          wishlisted()
+            ? 'Remove ' + product().name + ' from wishlist'
+            : 'Add ' + product().name + ' to wishlist'
+        "
+        (click)="onWishlistToggle()"
+      >
+        @if (wishlisted()) {
+          <svg aria-hidden="true" width="46" height="46" viewBox="0 0 36 36" fill="none">
+            <circle cx="18" cy="18" r="18" fill="#fff" />
+            <path
+              d="M14.625 12C12.3468 12 10.5 13.8468 10.5 16.125C10.5 20.25 15.375 24 18 24.8723C20.625 24 25.5 20.25 25.5 16.125C25.5 13.8468 23.6532 12 21.375 12C19.9799 12 18.7465 12.6926 18 13.7527C17.2535 12.6926 16.0201 12 14.625 12Z"
+              fill="#E30000"
+              stroke="#E30000"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        } @else {
+          <svg aria-hidden="true" width="46" height="46" viewBox="0 0 36 36" fill="none">
+            <circle cx="18" cy="18" r="18" fill="#fff" />
+            <path
+              d="M25.5 16.125C25.5 13.8468 23.6532 12 21.375 12C19.9799 12 18.7465 12.6926 18 13.7527C17.2535 12.6926 16.0201 12 14.625 12C12.3468 12 10.5 13.8468 10.5 16.125C10.5 20.25 15.375 24 18 24.8723C18.4476 24.7236 18.9606 24.4912 19.5037 24.1875"
+              stroke="currentColor"
+              stroke-width="1.28571"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M23.4043 18.6686L23.3947 22.769"
+              stroke="currentColor"
+              stroke-width="1.28571"
+              stroke-linecap="round"
+            />
+            <path
+              d="M25.4496 20.6999L21.3493 20.7375"
+              stroke="currentColor"
+              stroke-width="1.28571"
+              stroke-linecap="round"
+            />
+          </svg>
+        }
+      </button>
+
+      <button type="button" class="product-card__cart-button" (click)="onAddToCart()">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path
+            d="M1 2H2.16667L2.66667 4M2.66667 4L4.33333 10.6667H13L14.6667 4H2.66667Z"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M4.33325 14C4.88554 14 5.33325 13.5523 5.33325 13C5.33325 12.4477 4.88554 12 4.33325 12C3.78097 12 3.33325 12.4477 3.33325 13C3.33325 13.5523 3.78097 14 4.33325 14Z"
+            stroke="currentColor"
+            stroke-width="1.5"
+          />
+          <path
+            d="M13 14C13.5523 14 14 13.5523 14 13C14 12.4477 13.5523 12 13 12C12.4477 12 12 12.4477 12 13C12 13.5523 12.4477 14 13 14Z"
+            stroke="currentColor"
+            stroke-width="1.5"
+          />
+          <path
+            d="M7.33325 7.33331H9.99992"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+          />
+          <path
+            d="M8.66675 8.66667V6"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+          />
+        </svg>
+
+        <span>ADD TO CART</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="product-card__info">
+    <a class="product-card__name" [href]="product().href" [title]="product().name">
+      {{ product().name }}
+    </a>
+
+    <p class="product-card__price">
+      <span class="visually-hidden">Sale price</span>
+      {{ product().priceLabel }}
+    </p>
+  </div>
+</article>

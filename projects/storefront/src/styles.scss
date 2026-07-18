@@ -18,6 +18,15 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: 'ABCFAVORITMONO-BOOK-TRIAL';
+  src: url('https://cdn.shopify.com/s/files/1/0773/7874/8731/files/ABCFAVORITMONO-BOOK-TRIAL_1.OTF?v=1762321639')
+    format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --section-max-width: 1440px;
   --container-gutter: 12px;
@@ -26,6 +35,7 @@
 
   --heading-font-family: 'EUROPAGROSHOP-MEDCON', 'Arial Narrow', sans-serif;
   --body-font-family: 'GTSTANDARD-MREGULAR', Arial, sans-serif;
+  --number-font-family: 'ABCFAVORITMONO-BOOK-TRIAL', monospace;
 
   /*
    * Equivalent to the theme's H1 formula with its

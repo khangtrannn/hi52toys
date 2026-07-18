@@ -22,20 +22,16 @@ export const routes: Routes = [
       },
       {
         path: 'products/:productSlug',
-        loadComponent: () =>
-          import('@feature/product/product').then((m) => m.Product),
+        loadComponent: () => import('@feature/product/product').then((m) => m.Product),
       },
       {
         path: 'cart',
-        loadComponent: () =>
-          import('@feature/cart/cart').then((m) => m.Cart),
+        loadComponent: () => import('@feature/cart/cart').then((m) => m.Cart),
       },
       {
         path: 'pages/:pageSlug',
         loadComponent: () =>
-          import('@feature/content-page/content-page').then(
-            (m) => m.ContentPage,
-          ),
+          import('@feature/content-page/content-page').then((m) => m.ContentPage),
       },
     ],
   },
@@ -45,8 +41,7 @@ export const routes: Routes = [
     children: [
       {
         path: '',
-        loadComponent: () =>
-          import('@feature/checkout/checkout').then((m) => m.Checkout),
+        loadComponent: () => import('@feature/checkout/checkout').then((m) => m.Checkout),
       },
     ],
   },
