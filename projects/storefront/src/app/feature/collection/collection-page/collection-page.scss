@@ -1,0 +1,166 @@
+:host {
+  display: block;
+  color: var(--text-color);
+}
+
+.collection-page {
+  min-height: 100vh;
+}
+
+/*
+ * Shared section sizing
+ *
+ * Width is responsive:
+ * - full available width on smaller screens
+ * - capped at the active section maximum
+ */
+
+.collection-banner,
+.collection-content {
+  width: min(100%, var(--section-max-width));
+  margin-inline: auto;
+}
+
+/*
+ * Banner
+ */
+
+.collection-banner {
+  padding: 57px var(--container-gutter) 21px;
+}
+
+.collection-banner__content {
+  width: min(100%, 1104px);
+  margin-inline: auto;
+  text-align: center;
+}
+
+.collection-banner__title {
+  margin: 0;
+
+  font-family: var(--heading-font-family);
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 38px;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.collection-banner__description {
+  max-width: 960px;
+  margin: 11px auto 0;
+
+  font-family: var(--body-font-family);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 18px;
+  letter-spacing: 0.04em;
+}
+
+/*
+ * Main collection layout
+ */
+
+.collection-content {
+  width: min(100%, 1200px);
+  display: grid;
+  grid-template-columns: 368px 832px;
+  align-items: start;
+  gap: 0;
+
+  margin-top: 0;
+  padding: 73.59375px 0 64px;
+}
+
+.collection-content__sidebar,
+.collection-content__results {
+  min-width: 0;
+}
+
+.collection-content__sidebar {
+  width: 312px;
+  margin-left: 28px;
+}
+
+.collection-content__results {
+  width: 832px;
+}
+
+/*
+ * Placeholders are deliberately neutral.
+ * They should demonstrate geometry without becoming
+ * part of the target visual design.
+ */
+
+.sidebar-placeholder,
+.results-placeholder {
+  background: #f5f5f5;
+}
+
+.sidebar-placeholder {
+  height: 1967px;
+}
+
+.results-placeholder {
+  width: calc(100% - 24px);
+  height: 1624px;
+  margin: 28.8px 12px 0;
+}
+
+@media screen and (max-width: 1149px) {
+  .collection-content {
+    grid-template-columns: 30.6667% 69.3333%;
+  }
+
+  .collection-content__sidebar,
+  .collection-content__results {
+    width: auto;
+  }
+
+  .collection-content__sidebar {
+    margin-left: 7.7778%;
+    width: 84.7826%;
+  }
+}
+
+@media screen and (max-width: 699px) {
+  .collection-banner {
+    padding: 29.625px 10.390625px 16.1875px;
+  }
+
+  .collection-banner__title {
+    font-size: 22.88px;
+    line-height: 26px;
+  }
+
+  .collection-banner__description {
+    display: -webkit-box;
+    overflow: hidden;
+
+    font-size: 12.48px;
+    line-height: 14.56px;
+
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+  }
+
+  .collection-content {
+    display: block;
+    padding: 52.484375px 0 48px;
+  }
+
+  .collection-content__sidebar {
+    display: none;
+  }
+
+  .collection-content__results {
+    width: auto;
+    padding-inline: 4px;
+  }
+
+  .results-placeholder {
+    width: auto;
+    height: 1805.5625px;
+    margin: 29.796875px 0 0;
+  }
+}

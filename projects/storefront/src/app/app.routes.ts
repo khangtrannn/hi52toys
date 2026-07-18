@@ -9,18 +9,16 @@ export const routes: Routes = [
     children: [
       {
         path: '',
-        loadComponent: () =>
-          import('@feature/home/home').then((m) => m.Home),
+        pathMatch: 'full',
+        redirectTo: 'collections/all',
       },
       {
         path: 'collections/all',
-        loadComponent: () =>
-          import('@feature/catalog/catalog').then((m) => m.Catalog),
+        loadChildren: () => import('@feature/collection/collection.routes'),
       },
       {
         path: 'collections/:collectionSlug',
-        loadComponent: () =>
-          import('@feature/catalog/catalog').then((m) => m.Catalog),
+        loadChildren: () => import('@feature/collection/collection.routes'),
       },
       {
         path: 'products/:productSlug',

@@ -1,9 +1,80 @@
 @use 'tailwindcss';
 
 @font-face {
-  font-display: swap;
   font-family: 'GTSTANDARD-MREGULAR';
-  font-style: normal;
+  src: url('https://cdn.shopify.com/s/files/1/0773/7874/8731/files/GTSTANDARD-MREGULAR.TTF?v=1762321640')
+    format('truetype');
   font-weight: 400;
-  src: url('/assets/fonts/GTSTANDARD-MREGULAR.TTF') format('truetype');
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'EUROPAGROSHOP-MEDCON';
+  src: url('https://cdn.shopify.com/s/files/1/0773/7874/8731/files/EUROPAGROSHOP-MEDCON.TTF?v=1762321639')
+    format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --section-max-width: 1440px;
+  --container-gutter: 12px;
+
+  --text-color: #171717;
+
+  --heading-font-family: 'EUROPAGROSHOP-MEDCON', 'Arial Narrow', sans-serif;
+  --body-font-family: 'GTSTANDARD-MREGULAR', Arial, sans-serif;
+
+  /*
+   * Equivalent to the theme's H1 formula with its
+   * 0.9 heading-size factor already applied.
+   */
+  --text-h1: clamp(2.7rem, 2.09925rem + 2.56311vw, 5.175rem);
+}
+
+@media screen and (min-width: 700px) {
+  :root {
+    --section-max-width: 900px;
+    --container-gutter: 32px;
+  }
+}
+
+@media screen and (min-width: 1000px) {
+  :root {
+    --section-max-width: 1200px;
+  }
+}
+
+@media screen and (min-width: 1399px) {
+  :root {
+    --section-max-width: 1440px;
+    --container-gutter: 48px;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+}
+
+body {
+  min-height: 100%;
+  margin: 0;
+  color: var(--text-color);
+  background: #fff;
+  font-family: var(--body-font-family);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
 }
