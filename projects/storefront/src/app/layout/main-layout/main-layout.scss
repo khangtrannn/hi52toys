@@ -1,0 +1,8 @@
+:host {
+  display: block;
+  min-height: 100dvh;
+}
+
+.main-layout__content {
+  min-height: calc(100dvh - 70px);
+}

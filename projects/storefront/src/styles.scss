@@ -1,1 +1,9 @@
-@import "tailwindcss";
+@use 'tailwindcss';
+
+@font-face {
+  font-display: swap;
+  font-family: 'GTSTANDARD-MREGULAR';
+  font-style: normal;
+  font-weight: 400;
+  src: url('/assets/fonts/GTSTANDARD-MREGULAR.TTF') format('truetype');
+}
