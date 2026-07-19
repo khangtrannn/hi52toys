@@ -1,0 +1,22 @@
+<ul class="ip-grid__list">
+  @for (entry of entries(); track entry.value) {
+    <li class="ip-grid__item">
+      <input
+        class="ip-grid__input"
+        type="checkbox"
+        [id]="'ip-' + entry.value"
+        [checked]="isSelected(entry.value)"
+        (change)="toggle(entry.value)"
+      />
+      <label class="ip-grid__control" [for]="'ip-' + entry.value">
+        <span
+          class="ip-grid__swatch"
+          [class.is-selected]="isSelected(entry.value)"
+          [style.background-image]="'url(' + entry.imageUrl + ')'"
+        ></span>
+        <span class="ip-grid__checkbox" [class.is-selected]="isSelected(entry.value)"></span>
+        <span class="ip-grid__label">{{ entry.label }}</span>
+      </label>
+    </li>
+  }
+</ul>

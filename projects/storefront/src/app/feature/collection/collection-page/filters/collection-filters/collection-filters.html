@@ -1,0 +1,65 @@
+<div class="collection-filters">
+  <p class="collection-filters__count">{{ countLabel() }}</p>
+
+  @for (group of groups(); track group.title) {
+    <section class="collection-filters__group" [class.is-open]="isOpen(group.title)">
+      <h3 class="collection-filters__heading">
+        <button
+          class="collection-filters__summary"
+          type="button"
+          [attr.aria-expanded]="isOpen(group.title)"
+          (click)="toggleGroup(group.title)"
+        >
+          <span class="collection-filters__title">{{ group.title }}</span>
+
+          @if (isOpen(group.title)) {
+            <span class="collection-filters__toggle-icon" aria-hidden="true">
+              <svg
+                width="12"
+                height="2"
+                viewBox="0 0 12 2"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <rect width="12" height="1.5" rx="0.75" fill="#171717" />
+              </svg>
+            </span>
+          } @else {
+            <span class="collection-filters__toggle-icon" aria-hidden="true">
+              <svg
+                width="12"
+                height="12"
+                viewBox="0 0 12 12"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <rect y="5.25" width="12" height="1.5" rx="0.75" fill="#171717" />
+                <rect
+                  x="6.75"
+                  width="12"
+                  height="1.5"
+                  rx="0.75"
+                  transform="rotate(90 6.75 0)"
+                  fill="#171717"
+                />
+              </svg>
+            </span>
+          }
+        </button>
+      </h3>
+
+      @if (isOpen(group.title)) {
+        <div class="collection-filters__content">
+          @switch (group.kind) {
+            @case ('checkbox') {
+              <app-filter-group [options]="group.options" />
+            }
+            @case ('ip') {
+              <app-ip-grid [entries]="group.entries" />
+            }
+          }
+        </div>
+      }
+    </section>
+  }
+</div>

@@ -21,10 +21,6 @@
   margin-inline: auto;
 }
 
-/*
- * Banner
- */
-
 .collection-banner {
   padding: 57px var(--container-gutter) 21px;
 }
@@ -58,10 +54,6 @@
   letter-spacing: 0.48px;
 }
 
-/*
- * Main collection layout
- */
-
 .collection-content {
   width: min(100%, 1200px);
   display: grid;
@@ -87,21 +79,6 @@
   width: 100%;
   max-width: 832px;
   padding-inline: 12px;
-}
-
-/*
- * Placeholders are deliberately neutral.
- * They should demonstrate geometry without becoming
- * part of the target visual design.
- */
-
-.sidebar-placeholder,
-.results-placeholder {
-  background: #f5f5f5;
-}
-
-.sidebar-placeholder {
-  height: 1967px;
 }
 
 .product-card-preview {

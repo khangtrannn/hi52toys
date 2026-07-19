@@ -14,7 +14,7 @@
 
   <section id="collection" class="collection-content" aria-label="Collection products">
     <aside class="collection-content__sidebar" aria-label="Product filters">
-      <div class="sidebar-placeholder"></div>
+      <app-collection-filters [productCount]="productCount" [groups]="filterGroups" />
     </aside>
 
     <div class="collection-content__results">

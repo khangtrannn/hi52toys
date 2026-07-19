@@ -1,15 +1,23 @@
 import { Component } from '@angular/core';
 
 import { CollectionProduct } from './collection-product';
+import { CollectionFilters } from './filters/collection-filters/collection-filters';
+import {
+  COLLECTION_FILTER_GROUPS,
+  COLLECTION_PRODUCT_COUNT,
+} from './filters/collection-filters-data';
 import { ProductCard } from './product-card/product-card';
 
 @Component({
   selector: 'app-collection-page',
-  imports: [ProductCard],
+  imports: [ProductCard, CollectionFilters],
   templateUrl: './collection-page.html',
   styleUrl: './collection-page.scss',
 })
 export class CollectionPage {
+  protected readonly filterGroups = COLLECTION_FILTER_GROUPS;
+  protected readonly productCount = COLLECTION_PRODUCT_COUNT;
+
   protected readonly previewProduct = {
     id: 'disney-princess-pony-pals',
     name: 'DISNEY PRINCESS PONY PALS SERIES PLUSH KEYCHAIN',
