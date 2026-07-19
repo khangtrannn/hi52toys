@@ -1,4 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+
+import { CartStore } from '@core/cart/cart-store';
 
 import { CollectionProduct } from './collection-product';
 import { CollectionFilters } from './filters/collection-filters/collection-filters';
@@ -15,6 +17,8 @@ import { ProductCard } from './product-card/product-card';
   styleUrl: './collection-page.scss',
 })
 export class CollectionPage {
+  private readonly cartStore = inject(CartStore);
+
   protected readonly filterGroups = COLLECTION_FILTER_GROUPS;
   protected readonly productCount = COLLECTION_PRODUCT_COUNT;
 
@@ -23,6 +27,7 @@ export class CollectionPage {
     name: 'DISNEY PRINCESS PONY PALS SERIES PLUSH KEYCHAIN',
     href: '/products/disney-princess-pony-pals-series-plush-keychain',
     priceLabel: '$24.00',
+    price: 24,
     badge: {
       label: 'Hot',
       tone: 'hot',
@@ -34,4 +39,18 @@ export class CollectionPage {
       height: 1200,
     },
   } satisfies CollectionProduct;
+
+  protected onAddToCart(productId: string): void {
+    if (productId !== this.previewProduct.id) {
+      return;
+    }
+
+    this.cartStore.addItem({
+      productId: this.previewProduct.id,
+      name: this.previewProduct.name,
+      href: this.previewProduct.href,
+      unitPrice: this.previewProduct.price,
+      image: this.previewProduct.image,
+    });
+  }
 }

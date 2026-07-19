@@ -1,0 +1,35 @@
+<article class="cart-item">
+  <a class="cart-item__media" [href]="line().href" tabindex="-1" aria-hidden="true">
+    <img
+      class="cart-item__image"
+      [src]="line().image.src"
+      [alt]="line().image.alt"
+      [width]="line().image.width"
+      [height]="line().image.height"
+      loading="lazy"
+      decoding="async"
+    />
+  </a>
+
+  <div class="cart-item__row">
+    <div class="cart-item__info">
+      <div class="cart-item__text">
+        <a class="cart-item__name" [href]="line().href">{{ line().name }}</a>
+
+        @if (line().variantLabel; as variant) {
+          <p class="cart-item__variant">{{ variant }}</p>
+        }
+      </div>
+
+      <app-quantity-control
+        class="cart-item__quantity"
+        [quantity]="line().quantity"
+        [itemLabel]="line().name"
+        (increase)="increase.emit()"
+        (decrease)="decrease.emit()"
+      />
+    </div>
+
+    <span class="cart-item__price">{{ priceLabel() }}</span>
+  </div>
+</article>

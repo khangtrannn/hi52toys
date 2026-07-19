@@ -1,11 +1,21 @@
 export type IconName =
   | 'account'
+  | 'bag'
+  | 'basket'
   | 'cart'
   | 'cart-add'
+  | 'check'
+  | 'chevron-down'
+  | 'chevron-up'
+  | 'close'
+  | 'heart'
+  | 'heart-filled'
+  | 'lock'
   | 'menu'
   | 'minus'
   | 'plus'
   | 'search'
+  | 'star'
   | 'wishlist'
   | 'wishlist-add'
   | 'wishlist-filled';
@@ -24,6 +34,35 @@ export const ICON_SVG: Record<IconName, string> = {
       <path
         d="M22 22C22 20 22 19.5 21 18C20.2 16.8 17 16.167 16.5 16C16 15.833 13.5 15.5 12 15.5C10.5 15.5 8 15.833 7.5 16C7 16.167 3.8 16.8 3 18C2 19.5 2 20 2 22"
         fill="none"
+        stroke="currentColor"
+        stroke-width="1"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+  `,
+  bag: `
+    <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none">
+      <path
+        d="M7 8V6.5C7 4.01472 9.01472 2 11.5 2H12.5C14.9853 2 17 4.01472 17 6.5V8"
+        stroke="currentColor"
+        stroke-width="1.3"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+      <path
+        d="M5.63 8H18.37C19.1685 8 19.8318 8.61996 19.8842 9.41682L20.564 19.6675C20.6404 20.8267 19.717 21.8125 18.5554 21.8125H5.44462C4.28303 21.8125 3.35959 20.8267 3.43604 19.6675L4.11577 9.41682C4.16824 8.61996 4.83153 8 5.63 8Z"
+        stroke="currentColor"
+        stroke-width="1.3"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+  `,
+  basket: `
+    <svg aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none">
+      <path
+        d="m3 14.5-2-7h14l-2 7H3ZM3.333 7.333 6 2M12.667 7.333 10 2"
         stroke="currentColor"
         stroke-width="1"
         stroke-linecap="round"
@@ -66,6 +105,80 @@ export const ICON_SVG: Record<IconName, string> = {
       <path d="M8.66675 8.66667V6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
     </svg>
   `,
+  check: `
+    <svg aria-hidden="true" focusable="false" viewBox="0 0 20 20" fill="none">
+      <path
+        d="M4.16675 10L8.33341 14.1667L16.6667 5.83334"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+  `,
+  'chevron-down': `
+    <svg aria-hidden="true" focusable="false" viewBox="0 0 12 8" fill="none">
+      <path d="M1 1.5 6 6.5 11 1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  `,
+  'chevron-up': `
+    <svg aria-hidden="true" focusable="false" viewBox="0 0 12 8" fill="none">
+      <path d="M1 6.5 6 1.5 11 6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  `,
+  close: `
+    <svg aria-hidden="true" focusable="false" viewBox="0 0 10 10" fill="none">
+      <path d="m1 1 8 8m0-8L1 9" stroke="currentColor" stroke-width="1" stroke-linecap="round" />
+    </svg>
+  `,
+  heart: `
+    <svg aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none">
+      <path
+        d="M14.6666 6.33335C14.6666 4.30832 13.025 2.66669 10.9999 2.66669C9.75982 2.66669 8.66349 3.28232 7.99992 4.22462C7.33635 3.28232 6.24002 2.66669 4.99992 2.66669C2.97488 2.66669 1.33325 4.30832 1.33325 6.33335C1.33325 10 5.66659 13.3334 7.99992 14.1088C8.39779 13.9765 8.85379 13.77 9.33655 13.5"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+      <path d="M12.8037 8.59424L12.7952 12.2391" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M14.6217 10.4L10.977 10.4334" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  `,
+  'heart-filled': `
+    <svg aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none">
+      <path
+        d="M5.00004 2.66669C2.975 2.66669 1.33337 4.30832 1.33337 6.33335C1.33337 10 5.66671 13.3334 8.00004 14.1088C10.3334 13.3334 14.6667 10 14.6667 6.33335C14.6667 4.30832 13.0251 2.66669 11 2.66669C9.75994 2.66669 8.66361 3.28232 8.00004 4.22462C7.33647 3.28232 6.24014 2.66669 5.00004 2.66669Z"
+        fill="#E30000"
+        stroke="#E30000"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+  `,
+  lock: `
+    <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+      <rect
+        x="4.75"
+        y="10.75"
+        width="14.5"
+        height="9.5"
+        rx="2"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1"
+        stroke-linejoin="round"
+      />
+      <path
+        d="M8.25 10.5V7.5a3.75 3.75 0 0 1 7.5 0v3"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+  `,
   menu: `
     <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
       <path
@@ -106,6 +219,11 @@ export const ICON_SVG: Record<IconName, string> = {
         stroke-linecap="round"
         stroke-linejoin="round"
       />
+    </svg>
+  `,
+  star: `
+    <svg aria-hidden="true" focusable="false" viewBox="0 0 13 13" fill="none">
+      <path fill="currentColor" d="m6.5 0 1.607 4.623 4.893.1-3.9 2.956 1.417 4.685L6.5 9.568l-4.017 2.796L3.9 7.679 0 4.723l4.893-.1L6.5 0Z" />
     </svg>
   `,
   wishlist: `

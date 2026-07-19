@@ -19,7 +19,7 @@
 
     <div class="collection-content__results">
       <div class="product-card-preview">
-        <app-product-card [product]="previewProduct" />
+        <app-product-card [product]="previewProduct" (addToCart)="onAddToCart($event)" />
       </div>
     </div>
   </section>

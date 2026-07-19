@@ -1,0 +1,37 @@
+<section class="contact-form" aria-labelledby="contact-heading">
+  <h2 id="contact-heading" class="contact-form__heading">Contact</h2>
+
+  <div class="contact-form__field">
+    <label class="sr-only" for="email">Email</label>
+    <input
+      id="email"
+      class="contact-form__input"
+      [class.contact-form__input--invalid]="showError()"
+      type="email"
+      name="email"
+      autocomplete="email"
+      placeholder="Email"
+      required
+      [attr.aria-invalid]="showError()"
+      [attr.aria-describedby]="showError() ? 'email-error' : null"
+      [value]="email()"
+      (input)="onEmailInput($event)"
+      (blur)="onEmailBlur()"
+    />
+    <span class="contact-form__help" aria-hidden="true">?</span>
+  </div>
+
+  @if (showError()) {
+    <p id="email-error" class="contact-form__error" role="alert">Enter a valid email address.</p>
+  }
+
+  <label class="contact-form__checkbox-label">
+    <input
+      type="checkbox"
+      class="contact-form__checkbox"
+      [checked]="newsOptIn()"
+      (change)="onNewsOptInToggle()"
+    />
+    Email me with news and offers
+  </label>
+</section>

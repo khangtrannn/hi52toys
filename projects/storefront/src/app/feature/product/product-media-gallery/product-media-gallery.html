@@ -1,0 +1,39 @@
+<div class="product-media-gallery" data-testid="product-media-gallery">
+  <app-product-thumbnail-list
+    class="product-media-gallery__thumbnails"
+    [images]="images()"
+    [activeIndex]="activeIndex()"
+    [productName]="productName()"
+    (thumbnailSelect)="onSelect($event)"
+  />
+
+  <div
+    class="product-media-gallery__viewport"
+    data-testid="product-main-image"
+    [attr.data-active-index]="activeIndex()"
+  >
+    <div
+      class="product-media-gallery__track"
+      [style.transform]="'translateX(' + activeIndex() * -100 + '%)'"
+    >
+      @for (image of images(); track image.src; let i = $index) {
+        <div
+          class="product-media-gallery__slide"
+          role="group"
+          [attr.aria-hidden]="i === activeIndex() ? null : 'true'"
+          [attr.aria-label]="'Image ' + (i + 1) + ' of ' + images().length"
+        >
+          <img
+            class="product-media-gallery__image"
+            [src]="image.src"
+            [alt]="productName()"
+            [width]="image.width"
+            [height]="image.height"
+            [attr.loading]="i === 0 ? 'eager' : 'lazy'"
+            decoding="async"
+          />
+        </div>
+      }
+    </div>
+  </div>
+</div>

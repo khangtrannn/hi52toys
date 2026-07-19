@@ -1,0 +1,48 @@
+<div class="product-thumbnail-list">
+  <ul #list class="product-thumbnail-list__scroller" role="list">
+    @for (image of images(); track image.src; let i = $index) {
+      <li>
+        <button
+          type="button"
+          class="product-thumbnail-list__button"
+          [class.product-thumbnail-list__button--active]="i === activeIndex()"
+          [attr.aria-current]="i === activeIndex() ? 'true' : null"
+          [attr.aria-label]="
+            'Show image ' + (i + 1) + ' of ' + images().length + ' for ' + productName()
+          "
+          (click)="thumbnailSelect.emit(i)"
+        >
+          <img
+            [src]="image.src"
+            [alt]="''"
+            width="56"
+            height="56"
+            loading="lazy"
+            decoding="async"
+          />
+        </button>
+      </li>
+    }
+  </ul>
+
+  <div class="product-thumbnail-list__nav">
+    <button
+      type="button"
+      class="product-thumbnail-list__nav-button"
+      [disabled]="!canScrollUp()"
+      aria-label="Previous image"
+      (click)="onPrev()"
+    >
+      <app-icon name="chevron-up" />
+    </button>
+    <button
+      type="button"
+      class="product-thumbnail-list__nav-button"
+      [disabled]="!canScrollDown()"
+      aria-label="Next image"
+      (click)="onNext()"
+    >
+      <app-icon name="chevron-down" />
+    </button>
+  </div>
+</div>

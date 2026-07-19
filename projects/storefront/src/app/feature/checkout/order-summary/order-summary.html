@@ -1,0 +1,39 @@
+<section class="order-summary" aria-label="Order summary">
+  <button
+    type="button"
+    class="order-summary__toggle"
+    [attr.aria-expanded]="expanded()"
+    aria-controls="order-summary-details"
+    (click)="toggleExpanded()"
+  >
+    <span class="order-summary__toggle-label">
+      Order summary
+      <app-icon [name]="expanded() ? 'chevron-up' : 'chevron-down'" />
+    </span>
+    <span class="order-summary__toggle-total">{{ totalLabel() }}</span>
+  </button>
+
+  <div
+    id="order-summary-details"
+    class="order-summary__details"
+    [class.order-summary__details--collapsed]="!expanded()"
+  >
+    <div class="order-summary__lines">
+      @for (line of lines(); track line.id) {
+        <app-checkout-product-row [line]="line" />
+      }
+    </div>
+
+    <app-discount-form />
+
+    <app-price-summary
+      [subtotalLabel]="subtotalLabel()"
+      [itemCountLabel]="itemCountLabel()"
+      [shippingResolved]="true"
+      [shippingLabel]="shippingLabel"
+      [discountLabel]="discountLabel()"
+      [totalLabel]="totalLabel()"
+      currencyCode="VND"
+    />
+  </div>
+</section>

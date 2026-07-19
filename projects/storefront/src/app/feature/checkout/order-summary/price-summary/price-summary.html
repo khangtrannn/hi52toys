@@ -1,0 +1,32 @@
+<dl class="price-summary">
+  <div class="price-summary__row">
+    <dt>
+      Subtotal <span class="price-summary__item-count">· {{ itemCountLabel() }}</span>
+    </dt>
+    <dd>{{ subtotalLabel() }}</dd>
+  </div>
+
+  @if (discountLabel(); as discount) {
+    <div class="price-summary__row">
+      <dt>Discount</dt>
+      <dd class="price-summary__discount">−{{ discount }}</dd>
+    </div>
+  }
+
+  <div class="price-summary__row">
+    <dt>
+      Shipping
+      <span class="price-summary__help" aria-hidden="true">?</span>
+      <span class="sr-only">Shipping cost help</span>
+    </dt>
+    <dd [class.price-summary__muted]="!shippingResolved()">{{ shippingLabel() }}</dd>
+  </div>
+
+  <div class="price-summary__row price-summary__row--total">
+    <dt>Total</dt>
+    <dd>
+      <span class="price-summary__currency">{{ currencyCode() }}</span>
+      {{ totalLabel() }}
+    </dd>
+  </div>
+</dl>

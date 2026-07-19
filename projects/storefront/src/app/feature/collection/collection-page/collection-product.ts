@@ -17,6 +17,7 @@ export interface CollectionProduct {
   readonly name: string;
   readonly href: string;
   readonly priceLabel: string;
+  readonly price: number;
   readonly image: ProductImage;
   readonly badge?: ProductBadge;
 }

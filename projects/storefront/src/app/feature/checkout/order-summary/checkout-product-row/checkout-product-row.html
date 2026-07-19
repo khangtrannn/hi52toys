@@ -1,0 +1,26 @@
+<article class="checkout-product-row">
+  <div class="checkout-product-row__media">
+    <img
+      class="checkout-product-row__image"
+      [src]="line().image.src"
+      [alt]="line().image.alt"
+      [width]="line().image.width"
+      [height]="line().image.height"
+      loading="lazy"
+      decoding="async"
+    />
+    <span class="checkout-product-row__badge" aria-label="Quantity {{ line().quantity }}">{{
+      line().quantity
+    }}</span>
+  </div>
+
+  <div class="checkout-product-row__text">
+    <span class="checkout-product-row__name">{{ line().name }}</span>
+
+    @if (line().variantLabel; as variant) {
+      <span class="checkout-product-row__variant">{{ variant }}</span>
+    }
+  </div>
+
+  <span class="checkout-product-row__price">{{ lineTotalLabel() }}</span>
+</article>

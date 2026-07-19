@@ -1,0 +1,235 @@
+@use '../checkout-tokens';
+
+:host {
+  display: block;
+}
+
+.payment-form__heading {
+  color: var(--checkout-text);
+  font-family: var(--checkout-font-family);
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0 0 4px;
+}
+
+.payment-form__subtitle {
+  color: var(--checkout-muted);
+  font-family: var(--checkout-font-family);
+  font-size: 14px;
+  margin: 0 0 16px;
+}
+
+.payment-form__panel {
+  border: 1px solid var(--checkout-text);
+  border-radius: var(--checkout-radius);
+  overflow: hidden;
+}
+
+.payment-form__method {
+  align-items: center;
+  background: var(--checkout-method-header-bg);
+  box-sizing: border-box;
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  min-height: 50px;
+  padding: 0 14px;
+}
+
+.payment-form__method-label {
+  align-items: center;
+  cursor: pointer;
+  display: flex;
+  gap: 12px;
+}
+
+.payment-form__radio {
+  accent-color: #000;
+  height: 1px;
+  margin: -1px;
+  opacity: 0;
+  overflow: hidden;
+  position: absolute;
+  width: 1px;
+}
+
+.payment-form__method-name {
+  color: var(--checkout-text);
+  font-family: var(--checkout-font-family);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.payment-form__brands {
+  align-items: center;
+  display: flex;
+  gap: 4px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.payment-form__brand {
+  align-items: center;
+  display: flex;
+}
+
+.payment-form__brand-mark {
+  display: block;
+  height: 24px;
+  width: 38px;
+}
+
+.payment-form__fields {
+  background: rgb(0 0 0 / 4.3%);
+  border-top: 1px solid var(--checkout-border);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+}
+
+.payment-form__row {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media screen and (max-width: 520px) {
+  .payment-form__row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.payment-form__field {
+  position: relative;
+}
+
+.payment-form__input {
+  background: #fff;
+  border: 1px solid var(--checkout-border);
+  border-radius: var(--checkout-radius);
+  box-sizing: border-box;
+  color: var(--checkout-text);
+  font-family: var(--checkout-font-family);
+  font-size: 14px;
+  height: 48px;
+  padding: 0 16px;
+  width: 100%;
+}
+
+.payment-form__field:has(.payment-form__adornment) .payment-form__input {
+  padding-right: 40px;
+}
+
+.payment-form__input:focus-visible {
+  border-color: var(--checkout-text);
+  outline: 2px solid var(--checkout-text);
+  outline-offset: 1px;
+}
+
+.payment-form__adornment {
+  align-items: center;
+  color: var(--checkout-muted);
+  display: inline-flex;
+  height: 18px;
+  justify-content: center;
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 18px;
+}
+
+.payment-form__adornment app-icon {
+  display: block;
+  height: 18px;
+  width: 18px;
+}
+
+.payment-form__adornment--help {
+  border: 1px solid var(--checkout-muted);
+  border-radius: 50%;
+  font-size: 12px;
+}
+
+.payment-form__billing {
+  align-items: center;
+  color: var(--checkout-text);
+  cursor: pointer;
+  display: flex;
+  font-family: var(--checkout-font-family);
+  font-size: 14px;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.payment-form__checkbox {
+  @include checkout-tokens.checkbox;
+}
+
+.payment-form__billing-address {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.payment-form__billing-heading {
+  color: var(--checkout-text);
+  font-family: var(--checkout-font-family);
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.payment-form__select {
+  appearance: none;
+  background: #fff;
+  border: 1px solid var(--checkout-border);
+  border-radius: var(--checkout-radius);
+  box-sizing: border-box;
+  color: var(--checkout-text);
+  font-family: var(--checkout-font-family);
+  font-size: 14px;
+  height: 56px;
+  padding: 18px 40px 0 16px;
+  width: 100%;
+}
+
+.payment-form__select:focus-visible {
+  border-color: var(--checkout-text);
+  outline: 2px solid var(--checkout-text);
+  outline-offset: 1px;
+}
+
+.payment-form__field:has(.payment-form__select)::after {
+  border-bottom: 1px solid var(--checkout-muted);
+  border-right: 1px solid var(--checkout-muted);
+  content: '';
+  height: 7px;
+  pointer-events: none;
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-70%) rotate(45deg);
+  width: 7px;
+}
+
+.payment-form__floating-label {
+  color: var(--checkout-muted);
+  font-family: var(--checkout-font-family);
+  font-size: 11px;
+  left: 17px;
+  pointer-events: none;
+  position: absolute;
+  top: 9px;
+}
+
+.sr-only {
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  position: absolute;
+  width: 1px;
+}

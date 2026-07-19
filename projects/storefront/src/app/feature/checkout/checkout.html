@@ -1,1 +1,23 @@
-<p>checkout works!</p>
+<app-checkout-header />
+
+<div class="checkout-shell">
+  <div class="checkout-shell__form">
+    <app-express-checkout />
+
+    <app-contact-form (validChange)="onEmailValidChange($event)" />
+
+    <app-delivery-form (validChange)="onDeliveryValidChange($event)" />
+
+    <app-shipping-method />
+
+    <app-payment-form />
+
+    <app-save-info />
+
+    <app-checkout-actions [formValid]="formValid()" (payNow)="onPayNow()" />
+  </div>
+
+  <div class="checkout-shell__summary">
+    <app-order-summary />
+  </div>
+</div>

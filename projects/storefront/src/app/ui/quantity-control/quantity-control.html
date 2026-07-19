@@ -1,0 +1,22 @@
+<div class="quantity-control">
+  <button
+    type="button"
+    class="quantity-control__button"
+    [disabled]="minReached()"
+    [attr.aria-label]="'Decrease quantity of ' + itemLabel()"
+    (click)="decrease.emit()"
+  >
+    <app-icon name="minus" />
+  </button>
+
+  <span class="quantity-control__value" aria-live="polite">{{ quantity() }}</span>
+
+  <button
+    type="button"
+    class="quantity-control__button"
+    [attr.aria-label]="'Increase quantity of ' + itemLabel()"
+    (click)="increase.emit()"
+  >
+    <app-icon name="plus" />
+  </button>
+</div>

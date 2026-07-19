@@ -1,5 +1,7 @@
-<app-main-layout-header />
+<app-main-layout-header [attr.inert]="cartStore.isOpen() ? '' : null" />
 
-<main class="main-layout__content">
+<main class="main-layout__content" [attr.inert]="cartStore.isOpen() ? '' : null">
   <router-outlet />
 </main>
+
+<app-cart-drawer />

@@ -1,0 +1,15 @@
+<div class="checkout-actions">
+  <button type="button" class="checkout-actions__pay-now" (click)="onPayNow()">Pay now</button>
+
+  @if (confirmation(); as message) {
+    <p class="checkout-actions__confirmation" role="status">{{ message }}</p>
+  }
+
+  <nav class="checkout-actions__footer-links" aria-label="Checkout policies">
+    <a href="/pages/refund-policy">Refund policy</a>
+    <a href="/pages/shipping">Shipping</a>
+    <a href="/pages/privacy-policy">Privacy policy</a>
+    <a href="/pages/terms-of-service">Terms of service</a>
+    <a href="/pages/contact">Contact</a>
+  </nav>
+</div>

@@ -1,0 +1,73 @@
+:host {
+  display: block;
+}
+
+.order-summary {
+  display: block;
+}
+
+.order-summary__toggle {
+  display: none;
+}
+
+.order-summary__details {
+  display: flex;
+  flex-direction: column;
+  gap: 27px;
+}
+
+.order-summary__lines {
+  border-bottom: 1px solid var(--checkout-border);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-bottom: 27px;
+}
+
+@media screen and (max-width: 999px) {
+  .order-summary {
+    background: var(--checkout-summary-bg);
+    border-bottom: 1px solid var(--checkout-border);
+  }
+
+  .order-summary__toggle {
+    align-items: center;
+    background: none;
+    border: 0;
+    box-sizing: border-box;
+    color: var(--checkout-text);
+    cursor: pointer;
+    display: flex;
+    font-family: var(--checkout-font-family);
+    font-size: 14px;
+    height: 64px;
+    justify-content: space-between;
+    padding: 0 16px;
+    width: 100%;
+  }
+
+  .order-summary__toggle-label {
+    align-items: center;
+    display: flex;
+    gap: 6px;
+  }
+
+  .order-summary__toggle-label app-icon {
+    display: block;
+    height: 12px;
+    width: 12px;
+  }
+
+  .order-summary__toggle-total {
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  .order-summary__details {
+    padding: 0 16px 20px;
+  }
+
+  .order-summary__details--collapsed {
+    display: none;
+  }
+}

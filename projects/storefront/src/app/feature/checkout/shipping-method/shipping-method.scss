@@ -1,0 +1,66 @@
+:host {
+  display: block;
+}
+
+:host:empty {
+  display: none;
+}
+
+.shipping-method__heading {
+  color: var(--checkout-text);
+  font-family: var(--checkout-font-family);
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0 0 16px;
+}
+
+.shipping-method__option {
+  align-items: center;
+  background: #fff;
+  border: 1px solid var(--checkout-text);
+  border-radius: var(--checkout-radius);
+  box-sizing: border-box;
+  cursor: pointer;
+  display: flex;
+  gap: 12px;
+  padding: 14px 15px;
+  width: 100%;
+}
+
+.shipping-method__option:focus-within {
+  outline: 2px solid var(--checkout-text);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  position: absolute;
+  width: 1px;
+}
+
+.shipping-method__option-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.shipping-method__option-title {
+  color: var(--checkout-text);
+  font-family: var(--checkout-font-family);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.shipping-method__option-subtitle {
+  color: var(--checkout-muted);
+  font-size: 12px;
+}
+
+.shipping-method__option-price {
+  color: var(--checkout-text);
+  font-family: var(--checkout-font-family);
+  font-size: 14px;
+  font-weight: 600;
+}

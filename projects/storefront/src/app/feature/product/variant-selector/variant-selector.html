@@ -1,0 +1,26 @@
+<div class="variant-selector" role="radiogroup" aria-label="Variant" data-testid="variant-selector">
+  @for (variant of variants(); track variant.id; let i = $index) {
+    <button
+      type="button"
+      class="variant-selector__option"
+      [class.variant-selector__option--selected]="variant.id === selectedId()"
+      role="radio"
+      [attr.aria-checked]="variant.id === selectedId()"
+      [attr.data-testid]="'variant-option-' + variant.id"
+      [tabindex]="variant.id === selectedId() ? 0 : -1"
+      [disabled]="!variant.available"
+      (click)="onOptionClick(variant.id)"
+      (keydown)="onKeydown($event, i)"
+    >
+      @if (variant.id === selectedId()) {
+        <span class="variant-selector__check">
+          <app-icon name="check" />
+        </span>
+      }
+      <span class="variant-selector__swatch">
+        <img [src]="variant.swatch.src" [alt]="''" width="30" height="30" decoding="async" />
+      </span>
+      <span class="variant-selector__label">{{ variant.label }}</span>
+    </button>
+  }
+</div>

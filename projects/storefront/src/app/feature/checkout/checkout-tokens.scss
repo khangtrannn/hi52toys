@@ -1,0 +1,54 @@
+@mixin tokens {
+  --checkout-font-family:
+    -apple-system, 'system-ui', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --checkout-text: #000;
+  --checkout-muted: #707070;
+  --checkout-variant-text: #666;
+  --checkout-border: #dedede;
+  --checkout-input-border: #c9c9c9;
+  --checkout-summary-bg: #f5f5f5;
+  --checkout-radius: 12px;
+  --checkout-badge-bg: #000;
+  --checkout-shop-pay: #592ff4;
+  --checkout-method-header-bg: #f6f6f6;
+  --checkout-google-pay: #000;
+  --checkout-disabled-bg: #ededed;
+  --checkout-error: #d82c0d;
+  --checkout-error-bg: #fdf1f0;
+}
+
+@mixin checkbox {
+  appearance: none;
+  background: #fff;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 1px var(--checkout-border);
+  box-sizing: border-box;
+  cursor: pointer;
+  flex: 0 0 20px;
+  height: 20px;
+  margin: 0;
+  position: relative;
+  width: 20px;
+
+  &:checked {
+    box-shadow: inset 0 0 0 10px #171717;
+  }
+
+  &:checked::after {
+    border: solid #fff;
+    border-width: 0 2px 2px 0;
+    content: '';
+    height: 9px;
+    left: 50%;
+    position: absolute;
+    top: 47%;
+    transform: translate(-50%, -50%) rotate(45deg);
+    width: 5px;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--checkout-text);
+    outline-offset: 1px;
+  }
+}

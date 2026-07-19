@@ -1,0 +1,59 @@
+@use './checkout-tokens';
+
+:host {
+  @include checkout-tokens.tokens;
+
+  display: block;
+  font-family: var(--checkout-font-family);
+}
+
+.checkout-shell {
+  display: grid;
+  grid-template-areas: 'summary' 'form';
+  grid-template-columns: minmax(0, 1fr);
+  min-height: calc(100vh - 80px);
+}
+
+.checkout-shell__form {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  grid-area: form;
+  padding: 32px 16px 48px;
+}
+
+.checkout-shell__form > app-express-checkout {
+  margin-bottom: -11px;
+}
+
+.checkout-shell__summary {
+  background: var(--checkout-summary-bg);
+  box-sizing: border-box;
+  grid-area: summary;
+}
+
+@media screen and (min-width: 1000px) {
+  .checkout-shell {
+    grid-template-areas: 'form summary';
+    grid-template-columns: minmax(0, calc(50% + 50px)) minmax(0, 1fr);
+  }
+
+  .checkout-shell__form {
+    justify-self: end;
+    margin-right: 41px;
+    max-width: 499px;
+    padding: 40px 0 64px;
+    width: 100%;
+  }
+
+  .checkout-shell__summary {
+    border-left: 1px solid var(--checkout-border);
+    padding: 40px 0 64px 41px;
+  }
+
+  .checkout-shell__summary > app-order-summary {
+    display: block;
+    max-width: 400px;
+  }
+}

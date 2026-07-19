@@ -8,4 +8,6 @@ export const serverRoutes: ServerRoute[] = [
   { path: 'cart', renderMode: RenderMode.Server },
   { path: 'pages/:pageSlug', renderMode: RenderMode.Server },
   { path: 'checkout', renderMode: RenderMode.Server },
+  { path: 'pattern/cart-drawer', renderMode: RenderMode.Server },
+  { path: 'pattern/checkout', renderMode: RenderMode.Server },
 ];

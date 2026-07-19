@@ -1,0 +1,34 @@
+<div class="discount-form">
+  <div class="discount-form__row">
+    <label class="sr-only" for="discount-code">Discount code</label>
+    <input
+      id="discount-code"
+      class="discount-form__input"
+      type="text"
+      name="discount-code"
+      placeholder="Discount code"
+      autocomplete="off"
+      [value]="code()"
+      (input)="onCodeInput($event)"
+    />
+    <button
+      type="button"
+      class="discount-form__apply"
+      [disabled]="!code().trim()"
+      (click)="onApply()"
+    >
+      Apply
+    </button>
+  </div>
+
+  @if (discount.status() === 'invalid') {
+    <p class="discount-form__error" role="alert">This discount code isn't valid. Try SAVE10.</p>
+  }
+
+  @if (discount.status() === 'applied') {
+    <p class="discount-form__applied">
+      <span>{{ discount.applied()?.code }} applied</span>
+      <button type="button" class="discount-form__remove" (click)="onRemove()">Remove</button>
+    </p>
+  }
+</div>

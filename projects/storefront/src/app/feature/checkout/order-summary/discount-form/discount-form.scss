@@ -1,0 +1,85 @@
+:host {
+  display: block;
+}
+
+.discount-form__row {
+  display: flex;
+  gap: 12px;
+}
+
+.discount-form__input {
+  background: #fff;
+  border: 1px solid var(--checkout-input-border);
+  border-radius: var(--checkout-radius);
+  box-sizing: border-box;
+  color: var(--checkout-text);
+  flex: 1;
+  font-family: var(--checkout-font-family);
+  font-size: 14px;
+  height: 47px;
+  min-width: 0;
+  padding: 0 16px;
+}
+
+.discount-form__input:focus-visible {
+  border-color: var(--checkout-text);
+  outline: 2px solid var(--checkout-text);
+  outline-offset: 1px;
+}
+
+.discount-form__apply {
+  background: var(--checkout-disabled-bg);
+  border: 0;
+  border-radius: var(--checkout-radius);
+  color: var(--checkout-text);
+  cursor: pointer;
+  flex: 0 0 auto;
+  font-family: var(--checkout-font-family);
+  font-size: 14px;
+  height: 49px;
+  padding: 0 20px;
+}
+
+.discount-form__apply:not(:disabled) {
+  background: #000;
+  color: #fff;
+  cursor: pointer;
+}
+
+.discount-form__apply:disabled {
+  color: #8c8c8c;
+  cursor: not-allowed;
+}
+
+.discount-form__error {
+  color: var(--checkout-error);
+  font-size: 12px;
+  margin: 8px 0 0;
+}
+
+.discount-form__applied {
+  align-items: center;
+  display: flex;
+  font-size: 12px;
+  gap: 8px;
+  justify-content: space-between;
+  margin: 8px 0 0;
+}
+
+.discount-form__remove {
+  background: none;
+  border: 0;
+  color: var(--checkout-muted);
+  cursor: pointer;
+  font-size: 12px;
+  padding: 0;
+  text-decoration: underline;
+}
+
+.sr-only {
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  position: absolute;
+  width: 1px;
+}

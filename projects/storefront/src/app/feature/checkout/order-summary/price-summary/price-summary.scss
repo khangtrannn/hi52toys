@@ -1,0 +1,73 @@
+:host {
+  display: block;
+}
+
+.price-summary {
+  margin: 0;
+}
+
+.price-summary__row {
+  align-items: center;
+  color: var(--checkout-text);
+  display: flex;
+  font-size: 14px;
+  justify-content: space-between;
+  padding: 4px 0;
+}
+
+.price-summary__row dt {
+  align-items: center;
+  display: flex;
+  font-weight: 400;
+  gap: 4px;
+}
+
+.price-summary__row dd {
+  margin: 0;
+}
+
+.price-summary__help {
+  align-items: center;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  color: var(--checkout-muted);
+  display: inline-flex;
+  font-size: 10px;
+  height: 14px;
+  justify-content: center;
+  width: 14px;
+}
+
+.price-summary__muted {
+  color: var(--checkout-muted);
+}
+
+.price-summary__discount {
+  color: var(--checkout-error);
+}
+
+.price-summary__row--total {
+  font-size: 18px;
+  font-weight: 600;
+  margin-top: 7px;
+  padding-top: 6px;
+}
+
+.price-summary__row--total dt {
+  font-weight: 600;
+}
+
+.price-summary__currency {
+  color: var(--checkout-muted);
+  font-size: 12px;
+  font-weight: 400;
+  margin-right: 4px;
+}
+
+.sr-only {
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  position: absolute;
+  width: 1px;
+}

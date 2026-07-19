@@ -1,0 +1,44 @@
+<div class="product-actions">
+  <div class="product-actions__row">
+    <button
+      type="button"
+      class="product-actions__wishlist"
+      data-testid="wishlist-button"
+      [class.product-actions__wishlist--active]="wishlisted()"
+      [attr.aria-pressed]="wishlisted()"
+      [attr.aria-label]="
+        wishlisted()
+          ? 'Remove ' + productName() + ' from wishlist'
+          : 'Add ' + productName() + ' to wishlist'
+      "
+      (click)="wishlistToggle.emit()"
+    >
+      @if (wishlisted()) {
+        <app-icon name="heart-filled" />
+      } @else {
+        <app-icon name="heart" />
+      }
+      <span>Add to Wishlist</span>
+    </button>
+
+    <button
+      type="button"
+      class="product-actions__add-to-cart"
+      data-testid="add-to-cart-button"
+      (click)="addToCart.emit()"
+    >
+      <app-icon name="cart-add" />
+      <span>Add to Cart</span>
+    </button>
+  </div>
+
+  <button
+    type="button"
+    class="product-actions__checkout"
+    data-testid="checkout-button"
+    (click)="checkout.emit()"
+  >
+    <app-icon name="basket" />
+    <span>Checkout</span>
+  </button>
+</div>

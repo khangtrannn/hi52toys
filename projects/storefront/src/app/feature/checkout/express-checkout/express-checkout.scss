@@ -1,0 +1,87 @@
+:host {
+  display: block;
+}
+
+.express-checkout__heading {
+  color: var(--checkout-muted);
+  font-family: var(--checkout-font-family);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 18.9px;
+  margin: 0 0 14px;
+  text-align: center;
+}
+
+.express-checkout__buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.express-checkout__button {
+  align-items: center;
+  border: 0;
+  border-radius: var(--checkout-radius);
+  cursor: pointer;
+  display: flex;
+  flex: 1;
+  height: 48px;
+  justify-content: center;
+  min-width: 0;
+}
+
+.express-checkout__button:focus-visible {
+  outline: 2px solid var(--checkout-text);
+  outline-offset: 2px;
+}
+
+.express-checkout__button--shop-pay {
+  background: var(--checkout-shop-pay);
+}
+
+.express-checkout__shop-mark {
+  fill: #fff;
+  height: 20px;
+  width: 47px;
+}
+
+.express-checkout__button--google-pay {
+  background: var(--checkout-google-pay);
+  gap: 5px;
+}
+
+.express-checkout__google-g {
+  height: 20px;
+  width: 20px;
+}
+
+.express-checkout__google-word {
+  color: #fff;
+  font-family: var(--checkout-font-family);
+  font-size: 21px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.express-checkout__notice {
+  color: var(--checkout-muted);
+  font-size: 12px;
+  margin: 8px 0 0;
+  text-align: center;
+}
+
+.express-checkout__divider {
+  align-items: center;
+  color: var(--checkout-muted);
+  display: flex;
+  font-family: var(--checkout-font-family);
+  font-size: 14px;
+  gap: 16px;
+  margin: 20px 0 0;
+}
+
+.express-checkout__divider-line {
+  background: var(--checkout-border);
+  flex: 1;
+  height: 1px;
+}

@@ -1,0 +1,51 @@
+:host {
+  display: block;
+}
+
+.product-detail {
+  box-sizing: border-box;
+  padding: 32px 2.665% 88px;
+}
+
+.product-detail__info {
+  margin-top: 24px;
+}
+
+.product-detail__variants {
+  display: block;
+  margin-top: 15px;
+}
+
+.product-detail__quantity {
+  display: block;
+  margin-top: 0;
+}
+
+.product-detail__actions {
+  display: block;
+  margin-top: 24px;
+}
+
+@media screen and (min-width: 1000px) {
+  .product-detail {
+    box-sizing: content-box;
+    display: grid;
+    grid-template-columns: 426px 426px;
+    max-width: 852px;
+    padding: 32px 0 72px;
+    margin: 0 auto;
+  }
+
+  .product-detail__info {
+    margin-top: 0;
+    padding-left: 48px;
+  }
+}
+
+@media screen and (min-width: 1200px) {
+  .product-detail {
+    grid-template-columns: 552px 552px;
+    max-width: 1104px;
+    padding-bottom: 88px;
+  }
+}

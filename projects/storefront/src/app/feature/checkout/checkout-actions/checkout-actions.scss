@@ -1,0 +1,39 @@
+:host {
+  display: block;
+}
+
+.checkout-actions__pay-now {
+  background: #171717;
+  border: 0;
+  border-radius: var(--checkout-radius);
+  color: #fff;
+  cursor: pointer;
+  font-family: var(--checkout-font-family);
+  font-size: 16px;
+  font-weight: 600;
+  height: 52px;
+  width: 100%;
+}
+
+.checkout-actions__confirmation {
+  color: var(--checkout-muted);
+  font-size: 13px;
+  margin: 12px 0 0;
+  text-align: center;
+}
+
+.checkout-actions__footer-links {
+  border-top: 1px solid var(--checkout-border);
+  color: var(--checkout-muted);
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 12px;
+  gap: 16px;
+  margin-top: 24px;
+  padding-top: 20px;
+}
+
+.checkout-actions__footer-links a {
+  color: inherit;
+  text-decoration: underline;
+}

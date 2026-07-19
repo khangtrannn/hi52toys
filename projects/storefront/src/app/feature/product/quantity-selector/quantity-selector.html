@@ -1,0 +1,12 @@
+<div class="quantity-selector" data-testid="quantity-selector">
+  <span class="quantity-selector__label" id="quantity-selector-label">Quantity</span>
+
+  <app-quantity-control
+    size="lg"
+    [quantity]="quantity()"
+    [itemLabel]="productName()"
+    [minReached]="quantity() <= min()"
+    (increase)="increase()"
+    (decrease)="decrease()"
+  />
+</div>

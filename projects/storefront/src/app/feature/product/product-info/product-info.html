@@ -1,0 +1,28 @@
+<span class="product-badge" data-testid="product-badge">{{ badge() }}</span>
+
+<h1 class="product-title" data-testid="product-title">{{ name() }}</h1>
+
+<p class="product-price" data-testid="product-price">
+  <span class="visually-hidden">Sale price</span>
+  {{ priceLabel() }}
+</p>
+
+<div
+  class="product-rating"
+  data-testid="product-rating"
+  role="img"
+  [attr.aria-label]="rating().average + ' out of 5 stars, ' + rating().count + ' reviews'"
+>
+  <span class="product-rating__stars" aria-hidden="true">
+    @for (filled of stars(); track $index) {
+      <app-icon
+        class="product-rating__star"
+        [class.product-rating__star--empty]="!filled"
+        name="star"
+      />
+    }
+  </span>
+  <span class="product-rating__count">{{ rating().count }} reviews</span>
+</div>
+
+<hr class="product-divider" />

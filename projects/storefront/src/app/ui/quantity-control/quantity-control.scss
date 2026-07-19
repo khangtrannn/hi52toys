@@ -1,0 +1,61 @@
+:host {
+  display: inline-flex;
+}
+
+.quantity-control {
+  display: grid;
+  grid-template-columns: 40px auto 40px;
+  align-items: center;
+  height: 32px;
+  border: 1px solid #e8e8e8;
+  border-radius: 30px;
+  color: var(--text-color);
+}
+
+.quantity-control__button {
+  display: grid;
+  place-items: center;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.quantity-control__button app-icon {
+  width: 8px;
+  height: 8px;
+}
+
+.quantity-control__button:disabled {
+  color: #c4c4c4;
+  cursor: not-allowed;
+}
+
+.quantity-control__value {
+  min-width: 24px;
+  color: var(--text-color);
+  font-family: var(--body-font-family);
+  font-size: 12px;
+  line-height: normal;
+  letter-spacing: 0.48px;
+  text-align: center;
+}
+
+:host(.quantity-control--lg) .quantity-control {
+  grid-template-columns: 32px auto 32px;
+  height: 40px;
+  border-color: #e5e5e5;
+  border-radius: 40px;
+}
+
+:host(.quantity-control--lg) .quantity-control__button {
+  height: 38px;
+}
+
+:host(.quantity-control--lg) .quantity-control__value {
+  min-width: 24px;
+  font-family: var(--number-font-family);
+  font-size: 14px;
+}

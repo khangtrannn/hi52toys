@@ -1,0 +1,159 @@
+<section class="delivery-form" aria-labelledby="delivery-heading">
+  <h2 id="delivery-heading" class="delivery-form__heading">Delivery</h2>
+
+  <div class="delivery-form__field">
+    <label class="sr-only" for="country">Country/Region</label>
+    <select
+      id="country"
+      class="delivery-form__select delivery-form__select--floating"
+      name="country"
+      autocomplete="country-name"
+      [value]="fields().country"
+      (change)="onFieldInput('country', $event)"
+    >
+      <option>Vietnam</option>
+      <option>United States</option>
+      <option>Canada</option>
+    </select>
+    <span class="delivery-form__floating-label">Country/Region</span>
+  </div>
+
+  <div class="delivery-form__row">
+    <div class="delivery-form__field">
+      <label class="sr-only" for="firstName">First name</label>
+      <input
+        id="firstName"
+        class="delivery-form__input"
+        [class.delivery-form__input--invalid]="showError('firstName')"
+        type="text"
+        name="firstName"
+        autocomplete="given-name"
+        placeholder="First name"
+        required
+        [attr.aria-invalid]="showError('firstName')"
+        (input)="onFieldInput('firstName', $event)"
+        (blur)="onFieldBlur('firstName')"
+      />
+      @if (showError('firstName')) {
+        <p class="delivery-form__error" role="alert">This field is required.</p>
+      }
+    </div>
+
+    <div class="delivery-form__field">
+      <label class="sr-only" for="lastName">Last name</label>
+      <input
+        id="lastName"
+        class="delivery-form__input"
+        [class.delivery-form__input--invalid]="showError('lastName')"
+        type="text"
+        name="lastName"
+        autocomplete="family-name"
+        placeholder="Last name"
+        required
+        [attr.aria-invalid]="showError('lastName')"
+        (input)="onFieldInput('lastName', $event)"
+        (blur)="onFieldBlur('lastName')"
+      />
+      @if (showError('lastName')) {
+        <p class="delivery-form__error" role="alert">This field is required.</p>
+      }
+    </div>
+  </div>
+
+  <div class="delivery-form__field">
+    <label class="sr-only" for="company">Company (optional)</label>
+    <input
+      id="company"
+      class="delivery-form__input"
+      type="text"
+      name="company"
+      autocomplete="organization"
+      placeholder="Company (optional)"
+      (input)="onFieldInput('company', $event)"
+    />
+  </div>
+
+  <div class="delivery-form__field">
+    <label class="sr-only" for="address">Address</label>
+    <input
+      id="address"
+      class="delivery-form__input"
+      [class.delivery-form__input--invalid]="showError('address')"
+      type="text"
+      name="address"
+      autocomplete="address-line1"
+      placeholder="Address"
+      required
+      [attr.aria-invalid]="showError('address')"
+      (input)="onFieldInput('address', $event)"
+      (blur)="onFieldBlur('address')"
+    />
+    <span class="delivery-form__icon" aria-hidden="true"><app-icon name="search" /></span>
+    @if (showError('address')) {
+      <p class="delivery-form__error" role="alert">This field is required.</p>
+    }
+  </div>
+
+  <div class="delivery-form__field">
+    <label class="sr-only" for="apartment">Apartment, suite, etc. (optional)</label>
+    <input
+      id="apartment"
+      class="delivery-form__input"
+      type="text"
+      name="apartment"
+      autocomplete="address-line2"
+      placeholder="Apartment, suite, etc. (optional)"
+      (input)="onFieldInput('apartment', $event)"
+    />
+  </div>
+
+  <div class="delivery-form__row delivery-form__row--city">
+    <div class="delivery-form__field delivery-form__field--city">
+      <label class="sr-only" for="city">City</label>
+      <input
+        id="city"
+        class="delivery-form__input"
+        [class.delivery-form__input--invalid]="showError('city')"
+        type="text"
+        name="city"
+        autocomplete="address-level2"
+        placeholder="City"
+        required
+        [attr.aria-invalid]="showError('city')"
+        (input)="onFieldInput('city', $event)"
+        (blur)="onFieldBlur('city')"
+      />
+      @if (showError('city')) {
+        <p class="delivery-form__error" role="alert">This field is required.</p>
+      }
+    </div>
+
+    <div class="delivery-form__field delivery-form__field--zip">
+      <label class="sr-only" for="zip">Postal code (optional)</label>
+      <input
+        id="zip"
+        class="delivery-form__input"
+        type="text"
+        name="zip"
+        autocomplete="postal-code"
+        placeholder="Postal code (optional)"
+        (input)="onFieldInput('zip', $event)"
+      />
+    </div>
+  </div>
+
+  <div class="delivery-form__field">
+    <label class="sr-only" for="phone">Phone</label>
+    <input
+      id="phone"
+      class="delivery-form__input"
+      type="tel"
+      name="phone"
+      autocomplete="tel"
+      placeholder="Phone"
+      (input)="onFieldInput('phone', $event)"
+    />
+    <span class="delivery-form__icon delivery-form__icon--help" aria-hidden="true">?</span>
+    <span class="sr-only">Phone number help</span>
+  </div>
+</section>

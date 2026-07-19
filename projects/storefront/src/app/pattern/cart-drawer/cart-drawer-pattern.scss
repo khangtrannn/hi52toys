@@ -1,0 +1,17 @@
+:host {
+  display: block;
+}
+
+.cart-drawer-pattern__backdrop {
+  display: grid;
+  min-height: 100vh;
+  padding: 24px;
+  gap: 24px;
+  background: #f4f4f4;
+}
+
+.cart-drawer-pattern__block {
+  height: 240px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #e2e2e2, #cfcfcf);
+}

@@ -1,4 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+
+import { CartStore } from '@core/cart/cart-store';
 
 import { Icon } from '../../../shared/icon/icon';
 
@@ -8,4 +10,16 @@ import { Icon } from '../../../shared/icon/icon';
   templateUrl: './main-layout-header.html',
   styleUrl: './main-layout-header.scss',
 })
-export class MainLayoutHeader {}
+export class MainLayoutHeader {
+  protected readonly cartStore = inject(CartStore);
+
+  protected onCartToggle(event: Event): void {
+    event.preventDefault();
+
+    if (this.cartStore.isOpen()) {
+      this.cartStore.close();
+    } else {
+      this.cartStore.open();
+    }
+  }
+}

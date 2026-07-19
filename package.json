@@ -12,6 +12,7 @@
     "lint": "ng lint storefront",
     "test": "ng test storefront --watch=false",
     "test:watch": "ng test storefront",
+    "test:e2e": "playwright test",
     "analyze:deps": "echo 'Note: madge incompatible with TS 6.x (Angular 22). Use eslint-plugin-boundaries for boundary enforcement.'",
     "ci": "npm run format:check && npm run lint && npm run test && npm run build"
   },
@@ -35,6 +36,7 @@
     "@angular/cli": "^22.0.6",
     "@angular/compiler-cli": "^22.0.0",
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.61.1",
     "@tailwindcss/postcss": "^4.3.3",
     "@types/express": "^5.0.1",
     "@types/node": "^20.17.19",

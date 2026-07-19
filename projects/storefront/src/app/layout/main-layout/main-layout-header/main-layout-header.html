@@ -62,7 +62,14 @@
         </a>
       </li>
       <li>
-        <a class="icon-link" href="/en-vn/cart" aria-label="Cart">
+        <a
+          class="icon-link"
+          href="/en-vn/cart"
+          aria-label="Cart"
+          aria-controls="cart-drawer"
+          [attr.aria-expanded]="cartStore.isOpen()"
+          (click)="onCartToggle($event)"
+        >
           <app-icon name="cart" />
         </a>
       </li>

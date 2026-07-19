@@ -11,6 +11,7 @@ const product: CollectionProduct = {
   name: 'DISNEY PRINCESS PONY PALS SERIES PLUSH KEYCHAIN',
   href: '/products/disney-princess-pony-pals-series-plush-keychain',
   priceLabel: '320.000₫',
+  price: 320000,
   image: {
     src: 'https://example.com/product.webp',
     alt: 'DISNEY PRINCESS PONY PALS SERIES PLUSH KEYCHAIN',

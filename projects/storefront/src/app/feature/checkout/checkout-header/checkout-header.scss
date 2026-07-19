@@ -1,0 +1,79 @@
+:host {
+  display: block;
+}
+
+.checkout-header {
+  align-items: center;
+  background: #fff;
+  border-bottom: 1px solid var(--checkout-border);
+  box-sizing: border-box;
+  display: flex;
+  height: 80px;
+  justify-content: space-between;
+  padding: 0 28px;
+}
+
+.checkout-header__brand {
+  display: block;
+  height: 39px;
+  width: 100px;
+}
+
+.checkout-header__logo {
+  display: block;
+  height: 39px;
+  width: 100px;
+}
+
+.checkout-header__bag {
+  color: var(--checkout-text);
+  display: block;
+  height: 24px;
+  line-height: 0;
+  width: 24px;
+}
+
+.checkout-header__bag app-icon {
+  display: block;
+  height: 24px;
+  width: 24px;
+}
+
+.sr-only {
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  position: absolute;
+  width: 1px;
+}
+
+@media screen and (max-width: 999px) {
+  .checkout-header {
+    padding: 0 14px;
+  }
+}
+
+@media screen and (min-width: 1000px) {
+  .checkout-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    padding: 0;
+  }
+
+  /*
+   * Matches checkout-shell's form column (max-width 497px, 32px horizontal
+   * padding, justify-self: end in the same 1fr track) so the logo's left
+   * edge lines up with the delivery/contact fields' left edge below it.
+   */
+  .checkout-header__brand {
+    box-sizing: border-box;
+    justify-self: end;
+    margin-right: 390px;
+    width: 100px;
+  }
+
+  .checkout-header__bag {
+    justify-self: end;
+    margin-right: 212px;
+  }
+}

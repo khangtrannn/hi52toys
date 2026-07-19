@@ -1,1 +1,40 @@
-<p>product works!</p>
+<div class="product-detail" data-testid="product-detail">
+  <app-product-media-gallery
+    class="product-detail__media"
+    [images]="product.images"
+    [activeIndex]="activeImageIndex()"
+    [productName]="product.name"
+    (activeIndexChange)="onSelectImage($event)"
+  />
+
+  <div class="product-detail__info" data-testid="product-info-column">
+    <app-product-info
+      [badge]="product.badge"
+      [name]="product.name"
+      [priceLabel]="selectedVariant().priceLabel"
+      [rating]="product.rating"
+    />
+
+    <app-variant-selector
+      class="product-detail__variants"
+      [variants]="product.variants"
+      [selectedId]="selectedVariantId()"
+      (variantSelect)="onSelectVariant($event)"
+    />
+
+    <app-quantity-selector
+      class="product-detail__quantity"
+      [(quantity)]="quantity"
+      [productName]="product.name"
+    />
+
+    <app-product-actions
+      class="product-detail__actions"
+      [productName]="product.name"
+      [wishlisted]="wishlisted()"
+      (wishlistToggle)="onWishlistToggle()"
+      (addToCart)="onAddToCart()"
+      (checkout)="onCheckout()"
+    />
+  </div>
+</div>

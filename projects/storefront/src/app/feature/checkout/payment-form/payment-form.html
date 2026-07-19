@@ -1,0 +1,233 @@
+<section class="payment-form" aria-labelledby="payment-heading">
+  <h2 id="payment-heading" class="payment-form__heading">Payment</h2>
+  <p class="payment-form__subtitle">All transactions are secure and encrypted.</p>
+
+  <div class="payment-form__panel">
+    <div class="payment-form__method">
+      <label class="payment-form__method-label">
+        <input
+          class="payment-form__radio"
+          type="radio"
+          name="payment-method"
+          value="credit-card"
+          checked
+        />
+        <span class="payment-form__method-name">Credit card</span>
+      </label>
+
+      <ul class="payment-form__brands" aria-label="Accepted cards">
+        @for (brand of brands; track brand.name) {
+          <li class="payment-form__brand">
+            <img
+              class="payment-form__brand-mark"
+              [src]="brand.src"
+              [alt]="brand.name"
+              width="38"
+              height="24"
+              loading="lazy"
+              decoding="async"
+            />
+          </li>
+        }
+      </ul>
+    </div>
+
+    <div class="payment-form__fields">
+      <div class="payment-form__field">
+        <label class="sr-only" for="card-number">Card number</label>
+        <input
+          id="card-number"
+          class="payment-form__input"
+          type="text"
+          inputmode="numeric"
+          name="card-number"
+          autocomplete="off"
+          placeholder="Card number"
+        />
+        <span class="payment-form__adornment" aria-hidden="true">
+          <app-icon name="lock" />
+        </span>
+      </div>
+
+      <div class="payment-form__row">
+        <div class="payment-form__field">
+          <label class="sr-only" for="card-expiry">Expiration date (MM / YY)</label>
+          <input
+            id="card-expiry"
+            class="payment-form__input"
+            type="text"
+            inputmode="numeric"
+            name="card-expiry"
+            autocomplete="off"
+            placeholder="Expiration date (MM / YY)"
+          />
+        </div>
+
+        <div class="payment-form__field">
+          <label class="sr-only" for="card-cvc">Security code</label>
+          <input
+            id="card-cvc"
+            class="payment-form__input"
+            type="text"
+            inputmode="numeric"
+            name="card-cvc"
+            autocomplete="off"
+            placeholder="Security code"
+          />
+          <span class="payment-form__adornment payment-form__adornment--help" aria-hidden="true"
+            >?</span
+          >
+          <span class="sr-only">Security code help</span>
+        </div>
+      </div>
+
+      <div class="payment-form__field">
+        <label class="sr-only" for="card-name">Name on card</label>
+        <input
+          id="card-name"
+          class="payment-form__input"
+          type="text"
+          name="card-name"
+          autocomplete="off"
+          placeholder="Name on card"
+        />
+      </div>
+
+      <label class="payment-form__billing">
+        <input
+          class="payment-form__checkbox"
+          type="checkbox"
+          name="billing-same"
+          [checked]="billingSameAsShipping()"
+          (change)="onBillingToggle($event)"
+        />
+        <span>Use shipping address as billing address</span>
+      </label>
+
+      @if (!billingSameAsShipping()) {
+        <div class="payment-form__billing-address">
+          <h3 class="payment-form__billing-heading">Billing address</h3>
+
+          <div class="payment-form__field">
+            <label class="sr-only" for="billing-country">Country/Region</label>
+            <select
+              id="billing-country"
+              class="payment-form__select"
+              name="billing-country"
+              autocomplete="billing country-name"
+            >
+              <option>Vietnam</option>
+              <option>United States</option>
+              <option>Canada</option>
+            </select>
+            <span class="payment-form__floating-label">Country/Region</span>
+          </div>
+
+          <div class="payment-form__row">
+            <div class="payment-form__field">
+              <label class="sr-only" for="billing-first-name">First name</label>
+              <input
+                id="billing-first-name"
+                class="payment-form__input"
+                type="text"
+                name="billing-first-name"
+                autocomplete="billing given-name"
+                placeholder="First name"
+              />
+            </div>
+
+            <div class="payment-form__field">
+              <label class="sr-only" for="billing-last-name">Last name</label>
+              <input
+                id="billing-last-name"
+                class="payment-form__input"
+                type="text"
+                name="billing-last-name"
+                autocomplete="billing family-name"
+                placeholder="Last name"
+              />
+            </div>
+          </div>
+
+          <div class="payment-form__field">
+            <label class="sr-only" for="billing-company">Company (optional)</label>
+            <input
+              id="billing-company"
+              class="payment-form__input"
+              type="text"
+              name="billing-company"
+              autocomplete="billing organization"
+              placeholder="Company (optional)"
+            />
+          </div>
+
+          <div class="payment-form__field">
+            <label class="sr-only" for="billing-address">Address</label>
+            <input
+              id="billing-address"
+              class="payment-form__input"
+              type="text"
+              name="billing-address"
+              autocomplete="billing address-line1"
+              placeholder="Address"
+            />
+          </div>
+
+          <div class="payment-form__field">
+            <label class="sr-only" for="billing-apartment">Apartment, suite, etc. (optional)</label>
+            <input
+              id="billing-apartment"
+              class="payment-form__input"
+              type="text"
+              name="billing-apartment"
+              autocomplete="billing address-line2"
+              placeholder="Apartment, suite, etc. (optional)"
+            />
+          </div>
+
+          <div class="payment-form__row">
+            <div class="payment-form__field">
+              <label class="sr-only" for="billing-city">City</label>
+              <input
+                id="billing-city"
+                class="payment-form__input"
+                type="text"
+                name="billing-city"
+                autocomplete="billing address-level2"
+                placeholder="City"
+              />
+            </div>
+
+            <div class="payment-form__field">
+              <label class="sr-only" for="billing-zip">Postal code (optional)</label>
+              <input
+                id="billing-zip"
+                class="payment-form__input"
+                type="text"
+                name="billing-zip"
+                autocomplete="billing postal-code"
+                placeholder="Postal code (optional)"
+              />
+            </div>
+          </div>
+
+          <div class="payment-form__field">
+            <label class="sr-only" for="billing-phone">Phone (optional)</label>
+            <input
+              id="billing-phone"
+              class="payment-form__input"
+              type="tel"
+              name="billing-phone"
+              autocomplete="billing tel"
+              placeholder="Phone (optional)"
+            />
+            <span class="payment-form__adornment payment-form__adornment--help" aria-hidden="true"
+              >?</span
+            >
+            <span class="sr-only">Phone number help</span>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>

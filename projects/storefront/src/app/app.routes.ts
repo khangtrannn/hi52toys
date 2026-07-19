@@ -45,4 +45,16 @@ export const routes: Routes = [
       },
     ],
   },
+  {
+    path: 'pattern/cart-drawer',
+    loadComponent: () =>
+      import('@pattern/cart-drawer/cart-drawer-pattern').then((m) => m.CartDrawerPattern),
+  },
+  {
+    path: 'pattern/checkout',
+    loadComponent: () =>
+      import('@pattern/checkout/checkout-pattern/checkout-pattern').then(
+        (m) => m.CheckoutPattern,
+      ),
+  },
 ];
