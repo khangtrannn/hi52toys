@@ -1,9 +1,11 @@
 import { Component, input, output, signal } from '@angular/core';
 
+import { Icon } from '../../../../shared/icon/icon';
 import { CollectionProduct } from '../collection-product';
 
 @Component({
   selector: 'app-product-card',
+  imports: [Icon],
   templateUrl: './product-card.html',
   styleUrl: './product-card.scss',
 })

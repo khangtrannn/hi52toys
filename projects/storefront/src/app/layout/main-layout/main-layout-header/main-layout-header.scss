@@ -111,29 +111,10 @@
   width: 24px;
 }
 
-.icon-link svg {
+.icon-link app-icon {
   display: block;
-  fill: none;
   height: 24px;
-  stroke: currentcolor;
-  stroke-linecap: round;
-  stroke-linejoin: round;
   width: 24px;
-}
-
-.icon-link svg path {
-  stroke-width: 1;
-}
-
-.icon-link svg.icon-link__heart {
-  fill: currentcolor;
-  stroke: none;
-}
-
-.icon-link svg.icon-link__heart path {
-  fill: currentcolor;
-  stroke: none;
-  stroke-width: 0;
 }
 
 .mobile-primary-nav {
@@ -192,7 +173,7 @@
   }
 
   .icon-link,
-  .icon-link svg {
+  .icon-link app-icon {
     height: 20px;
     width: 20px;
   }

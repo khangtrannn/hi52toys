@@ -75,6 +75,16 @@
   line-height: 0;
 }
 
+.collection-filters__toggle-svg--minus {
+  width: 12px;
+  height: 2px;
+}
+
+.collection-filters__toggle-svg--plus {
+  width: 12px;
+  height: 12px;
+}
+
 .collection-filters__content {
   padding: 0 0 20px 12px;
 }

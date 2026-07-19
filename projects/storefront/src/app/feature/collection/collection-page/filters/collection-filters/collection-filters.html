@@ -14,35 +14,11 @@
 
           @if (isOpen(group.title)) {
             <span class="collection-filters__toggle-icon" aria-hidden="true">
-              <svg
-                width="12"
-                height="2"
-                viewBox="0 0 12 2"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <rect width="12" height="1.5" rx="0.75" fill="#171717" />
-              </svg>
+              <app-icon class="collection-filters__toggle-svg--minus" name="minus" />
             </span>
           } @else {
             <span class="collection-filters__toggle-icon" aria-hidden="true">
-              <svg
-                width="12"
-                height="12"
-                viewBox="0 0 12 12"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <rect y="5.25" width="12" height="1.5" rx="0.75" fill="#171717" />
-                <rect
-                  x="6.75"
-                  width="12"
-                  height="1.5"
-                  rx="0.75"
-                  transform="rotate(90 6.75 0)"
-                  fill="#171717"
-                />
-              </svg>
+              <app-icon class="collection-filters__toggle-svg--plus" name="plus" />
             </span>
           }
         </button>

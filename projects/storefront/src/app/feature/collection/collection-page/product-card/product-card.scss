@@ -107,7 +107,7 @@
   letter-spacing: normal;
 }
 
-.product-card__wishlist-button svg {
+.product-card__wishlist-button app-icon {
   width: 46px;
   height: 46px;
 }
@@ -129,6 +129,11 @@
   line-height: 16px;
   letter-spacing: normal;
   white-space: nowrap;
+}
+
+.product-card__cart-button app-icon {
+  width: 16px;
+  height: 16px;
 }
 
 @media (hover: hover) and (pointer: fine) {

@@ -3,6 +3,7 @@ import { Component, computed, input, linkedSignal } from '@angular/core';
 import { CollectionFilterGroup } from '../collection-filter-types';
 import { FilterGroup } from '../filter-group/filter-group';
 import { IpGrid } from '../ip-grid/ip-grid';
+import { Icon } from '../../../../../shared/icon/icon';
 
 /**
  * Collection filter sidebar container. Renders the product count and each facet
@@ -11,7 +12,7 @@ import { IpGrid } from '../ip-grid/ip-grid';
  */
 @Component({
   selector: 'app-collection-filters',
-  imports: [FilterGroup, IpGrid],
+  imports: [FilterGroup, Icon, IpGrid],
   templateUrl: './collection-filters.html',
   styleUrl: './collection-filters.scss',
 })
