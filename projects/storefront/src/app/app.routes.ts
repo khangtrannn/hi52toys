@@ -25,10 +25,6 @@ export const routes: Routes = [
         loadComponent: () => import('@feature/product/product').then((m) => m.Product),
       },
       {
-        path: 'cart',
-        loadComponent: () => import('@feature/cart/cart').then((m) => m.Cart),
-      },
-      {
         path: 'pages/:pageSlug',
         loadComponent: () =>
           import('@feature/content-page/content-page').then((m) => m.ContentPage),
